@@ -10,9 +10,9 @@ from rapidfuzz import process, fuzz
 # Grab metadata from spotify using Spotify API
 def episodes_spotify():
     # Replace these with your Spotify API credentials
-    CLIENT_ID = '***REMOVED***'
-    CLIENT_SECRET = '***REMOVED***'
-    SHOW_ID = '1DgxzkzYvNGLNv7UawbEUP'  # The podcast's unique Spotify ID
+    # CLIENT_ID = 
+    # CLIENT_SECRET = 
+    # SHOW_ID = 
 
     # Step 1: Get a token
     auth_response = requests.post(
