@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/eusoubrasileiro/sermon-search/actions/workflows/ci.yml/badge.svg)](https://github.com/eusoubrasileiro/sermon-search/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Live](https://img.shields.io/badge/live-ipp--sermons.amiticia.cc-2b4a8b)](https://ipp-sermons.amiticia.cc)
+[![Status](https://img.shields.io/badge/status-not%20deployed-9aa0a6)](#status)
 
 *Busca nos sermões por tema, passagem bíblica ou pregador.*
 
@@ -10,9 +10,16 @@ Ask a church's sermon archive a question in plain Portuguese and get back the
 sermons that answer it: the passage that matched, and a link to listen on
 SoundCloud or Spotify.
 
-It is live for [Igreja Presbiteriana Peregrinos](https://ipperegrinos.com) at
-**<https://ipp-sermons.amiticia.cc>**, over 600+ sermons transcribed from years
-of recordings.
+Built for [Igreja Presbiteriana Peregrinos](https://ipperegrinos.com) — 600+
+sermons transcribed from years of recordings.
+
+## Status
+
+**Not currently deployed.** It served ipp-sermons.amiticia.cc until 2026-10-27,
+when it was retired from its VPS to free the disk for other work. The code,
+the transcripts and the index pipeline are all here and complete;
+`deploy/docker-compose.yaml` is the entire stack, and the database was dumped
+before the volume was destroyed.
 
 <p>
   <img src="docs/images/search.png" alt="Search results for 'Eclesiastes tempo de plantar', with the matched passages highlighted" width="64%">

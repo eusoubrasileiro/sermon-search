@@ -12,9 +12,19 @@ Presbiteriana Peregrinos. A visitor types a question in natural Portuguese
 ("briga na igreja", "Eclesiastes tempo de plantar") and gets the sermons that
 answer it, with a playable SoundCloud/Spotify link and the passage that matched.
 
-**Live** at https://ipp-sermons.amiticia.cc. It replaces a retired GPU pipeline:
-transcription still happens offline (`tools/corpus-update`, Python + WhisperX),
-but retrieval is now API-only — no local models, no GPU, one VPS container.
+**Not deployed anywhere.** It ran at https://ipp-sermons.amiticia.cc until
+2026-10-27, when it was retired from the Hostinger VPS to give the disk back to
+the paying products — it was the largest single consumer on the box. Containers,
+volume, images, deploy root, backup cron jobs and the Cloudflare CNAME are gone.
+The database was dumped and verified to
+`~/Projects/amiticia/backups/ipp-sermons/` first, with the production `.env`;
+that folder's README is how it comes back. Everything below still describes the
+system accurately — it simply is not running. `deploy/docker-compose.yaml` is
+still the whole stack.
+
+It replaces a retired GPU pipeline: transcription still happens offline
+(`tools/corpus-update`, Python + WhisperX), but retrieval is API-only — no local
+models, no GPU, one container.
 
 Corpus: ~610 sermons, ~27 MB of text committed under `data/` — `loadSermons()`
 decides what counts. The 77 GB of audio lives on SoundCloud, never here.
@@ -210,12 +220,18 @@ the gate to agree with the code.
 
 ## Deployment
 
+**Retired on 2026-10-27 — this section describes how it ran, and how it would
+run again.** Nothing of it is on the VPS now: no containers, no volume, no
+images, no `/opt/amiticia/ipp-sermons/`, no cron jobs, and the Cloudflare CNAME
+is deleted. Restoring means recreating all of that, starting from the dump and
+`.env` in `~/Projects/amiticia/backups/ipp-sermons/`.
+
 Image `ghcr.io/eusoubrasileiro/ipp-sermons` → Hostinger VPS at
 `/opt/amiticia/ipp-sermons/`, a git checkout of this repo that runs
 `deploy/docker-compose.yaml` with `.env` beside it in `deploy/`. A release pulls
 the checkout to the image's commit (`stage_release`); never compose from the
 checkout root, which is the dev file. Traefik v3 on the external
-`network_public` terminates TLS and routes `ipp-sermons.amiticia.cc`.
+`network_public` terminated TLS and routed `ipp-sermons.amiticia.cc`.
 
 Five services, in dependency order: `db`, `migrate` (one-shot, applies the
 committed SQL), `index` then `facets` (one-shot, and that order is load-bearing
